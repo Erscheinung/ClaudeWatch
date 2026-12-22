@@ -74,6 +74,7 @@ final class AppSettings: ObservableObject {
         static let speechSpeed = "speechSpeed"
         static let liveGeminiModels = "liveGeminiModels"
         static let todoistBriefingEnabled = "todoistBriefingEnabled"
+        static let geminiDevSeeded = "geminiDevKeySeeded"
         static let todoistDevSeeded = "todoistDevTokenSeeded"
     }
 
@@ -92,6 +93,7 @@ final class AppSettings: ObservableObject {
         voiceSlot = UserDefaults.standard.string(forKey: Keys.voiceSlot) ?? VoiceCatalog.defaultSlot
         speechSpeed = SpeechSpeed(rawValue: UserDefaults.standard.string(forKey: Keys.speechSpeed) ?? "") ?? .normal
         #if DEBUG
+        Self.seedDevGeminiKeyIfNeeded()
         Self.seedDevTodoistTokenIfNeeded()
         Self.seedDevWeekDigestIfNeeded()
         #endif
@@ -116,6 +118,17 @@ final class AppSettings: ObservableObject {
     }
 
     #if DEBUG
+    private static func seedDevGeminiKeyIfNeeded() {
+        let defaults = UserDefaults.standard
+        let account = AIProvider.google.rawValue
+        guard !defaults.bool(forKey: Keys.geminiDevSeeded),
+              KeychainStore.read(account: account)?.isEmpty != false,
+              let raw = Bundle.main.object(forInfoDictionaryKey: "CWDevGeminiAPIKey") as? String else { return }
+        let key = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !key.isEmpty, !key.hasPrefix("$("), KeychainStore.save(key, account: account) else { return }
+        defaults.set(true, forKey: Keys.geminiDevSeeded)
+    }
+
     /// Debug builds only: copies the developer's Todoist read token from the gitignored repo-root
     /// `.env` (via ClaudeWatch/Config/DebugLocalSecrets.xcconfig → Info.plist `CWDevTodoistToken`)
     /// into the Keychain, once per install and only when no token is saved. It also turns the day

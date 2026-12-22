@@ -26,7 +26,7 @@
 		BBA00001 /* ClaudeWatchComplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB00001 /* ClaudeWatchComplication.swift */; };
 		BBA00002 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBB00003 /* WidgetKit.framework */; };
 		BBA00003 /* ClaudeWatchComplication.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BBC00001 /* ClaudeWatchComplication.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		E1CF649C103D81479D278C08 /* ClaudeWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AAC00001 /* ClaudeWatch Watch App.app */; };
+		E1CF649C103D81479D278C08 /* ClaudeWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AAC00001 /* ClaudeWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E921460DA978DC25454529BD /* CompanionConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2F061FE6260E1108C19276 /* CompanionConnection.swift */; };
 		E953314E73159AF218357F77 /* GeminiModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1582C71DC3D17A68132DD3 /* GeminiModelCatalog.swift */; };
 		CCA00001 /* TodoistModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB00001 /* TodoistModels.swift */; };
@@ -81,7 +81,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		09B3EC8724A220223F0C2CC1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS12.2.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		09B3EC8724A220223F0C2CC1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		182C9B6734EB686A1F0F2083 /* ClaudeWatchPhoneApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClaudeWatchPhoneApp.swift; sourceTree = "<group>"; };
 		3D1582C71DC3D17A68132DD3 /* GeminiModelCatalog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GeminiModelCatalog.swift; sourceTree = "<group>"; };
 		7087A1695138FE0821327694 /* ClaudeWatch iPhone App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ClaudeWatch iPhone App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -486,7 +486,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = T5BW64AW3P;
@@ -756,7 +756,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = T5BW64AW3P;

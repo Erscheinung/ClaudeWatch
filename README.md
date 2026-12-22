@@ -41,11 +41,13 @@ cd ClaudeWatch
 open ClaudeWatch.xcodeproj
 ```
 
-Select **ClaudeWatch Watch App**, choose your signing team, then run on your watch. Preserve the existing `com.Erscheinung.ClaudeWatch.watchkitapp` identifier to update the real app. For phone setup, select **ClaudeWatch iPhone App** and run it on the paired iPhone; its companion identifier is `com.Erscheinung.ClaudeWatch`. The watch still runs independently after setup. Add the **Claude Watch** microphone complication from the watch face editor to launch the app quickly.
-
-The UX overhaul and subsequent answer-layout, New Chat, and output-length changes were implemented without builds, tests, simulator runs, or device testing at the user's request. The narration Stop and audio responsiveness fix subsequently passed a Debug build for the watchOS simulator and an isolated Swift harness using the actual audio lifecycle code with mock audio APIs. The harness covered cancellation during activation, replacement playback, stale completion/release callbacks, natural completion, and audio work staying off the main thread. That earlier fix did not include a simulator app launch or watch installation. See the November 2026 validation results below for subsequent device checks. First launch after reinstall, small displays, accessibility sizes, audio interruptions, and the animated recording flow still need validation.
+Select **ClaudeWatch Watch App**, choose your signing team, then run on your watch. Preserve the existing `com.Erscheinung.ClaudeWatch.watchkitapp` identifier to update the real app. The **ClaudeWatch Watch App** scheme builds both the Watch app and the **ClaudeWatch iPhone App** companion (`com.Erscheinung.ClaudeWatch`) so the paired iPhone keeps the Watch app anchored for the full 7-day free Apple Developer provisioning window (without the companion installed on the paired iPhone, watchOS companion sync can silently uninstall the Watch app after a few hours). You can also run **ClaudeWatch iPhone App** directly on your paired iPhone for setup. The watch still runs independently after setup. Add the **Claude Watch** microphone complication from the watch face editor to launch the app quickly.
 
 Audio-session transitions are ordered and tied to the recording or narration that owns them. Category changes and speech synthesis run on dedicated queues; activation and deactivation use the asynchronous watchOS APIs. Cancellation updates the controls immediately and stops speech before releasing its audio session. Old callbacks cannot release a newer session. [Apple documents that stopping speech clears unspoken utterances too](https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer/stopspeaking(at:)).
+
+### Gemini key from `.env` (Watch Debug builds)
+
+Set `GEMINI_API_KEY = your_key_here` in the gitignored repository-root `.env`, then run the **ClaudeWatch Watch App** scheme using Debug. The app copies the key into the watch Keychain once per install if no Gemini key is already saved. A Debug app built this way contains the key in its Info.plist, so keep that build on your own devices.
 
 ### Developer shortcut: Todoist token from `.env` (Debug only)
 
@@ -55,7 +57,7 @@ To avoid typing a 40-character Todoist token on the watch, put it in a gitignore
 cp .env.example .env && chmod 600 .env   # then set TODOIST_API_TOKEN = <token>
 ```
 
-The file must contain only `KEY = value` lines with no `#` comments, because Xcode reads it as an xcconfig. The Watch target's **Debug** configuration uses `ClaudeWatch/Config/DebugLocalSecrets.xcconfig` as its base, which includes `.env` if it exists and passes the token to the bundle's Info.plist (`CWDevTodoistToken`). On first launch, a Debug build copies the token into the watch Keychain and turns **Day briefing** on. It only does this when no Todoist token is already saved and you have not set the toggle. It runs once per install, so after **Remove Todoist account** it stays removed. Release builds do not use this configuration, and the seeding code is compiled out of them. Run the **ClaudeWatch Watch App** scheme as-is: its Run action uses Debug. If the Watch shows Day briefing off and an empty Connect Todoist field, the app was built as Release (check Product › Scheme › Edit Scheme › Run › Build Configuration).
+The file must contain only `KEY = value` lines with no `#` comments, because Xcode reads it as an xcconfig. The Watch target's **Debug** configuration uses `ClaudeWatch/Config/DebugLocalSecrets.xcconfig` as its base, which includes `.env` if it exists and passes the token to the bundle's Info.plist (`CWDevTodoistToken`). On first launch, a Debug build copies the token into the watch Keychain and turns **Day briefing** on. It only does this when no Todoist token is already saved and you have not set the toggle. It runs once per install, so after **Remove Todoist account** it stays removed. Release builds do not use this configuration, and the seeding code is compiled out of them. To use `.env` seeding, set the **ClaudeWatch Watch App** scheme's Run build configuration to **Debug** (Product › Scheme › Edit Scheme › Run › Build Configuration); the scheme defaults to **Release** for normal device installs.
 
 Trade-off: a Debug `.app` built with `.env` carries the token in plain text in its Info.plist. Keep Debug builds on your own devices and use a token you can revoke.
 
@@ -79,7 +81,7 @@ The API client uses the chosen output-token ceiling and asks for accurate, compl
 
 ## Development and security
 
-See [AGENTS.md](AGENTS.md) for interaction and implementation guidance. Keep credentials in Keychain; never commit provider keys or bake shared keys into the app. The only exception is the Debug-only `.env` Todoist shortcut described above: the file is gitignored and the token is never in source. Model IDs live in `Models/ClaudeModel.swift` and should be checked with the provider before changing them.
+See [AGENTS.md](AGENTS.md) for interaction and implementation guidance. Keep credentials in Keychain; never commit provider keys or bake shared keys into the app. The Debug-only Watch shortcuts above read local credentials from the gitignored `.env`. Model IDs live in `Models/ClaudeModel.swift` and should be checked with the provider before changing them.
 
 The optional [Cloudflare Worker](cloudflare-worker/README.md) and legacy free-cloud client code remain in the repository. The current Watch settings use provider keys and do not expose a free-cloud or fallback endpoint editor. Deploying the Worker is separate from the Watch UX.
 
